@@ -2345,28 +2345,24 @@ const DesiMallAPI = {
   // =========================================================
 
   uploadSellerAvatar(data) {
-    return this.request(
-      'uploadSellerAvatar',
-      {
-        method: 'POST',
-        data,
-        timeoutMs:
-          API_CONFIG.UPLOAD_TIMEOUT_MS
-      }
-    );
-  },
+    return this.uploadSellerBrandAsset({
+        ...data,
+        AssetType: 'avatar'
+    });
+},
 
-  uploadSellerBrandAsset(data) {
-    return this.request(
-      'uploadSellerBrandAsset',
-      {
-        method: 'POST',
-        data,
-        timeoutMs:
-          API_CONFIG.UPLOAD_TIMEOUT_MS
-      }
+ uploadSellerBrandAsset(data) {
+    return this._roleRest(
+        'seller',
+        '/api/v1/seller/brand-asset',
+        {
+            method: 'POST',
+            data,
+            token: data.Token,
+            timeoutMs: API_CONFIG.UPLOAD_TIMEOUT_MS
+        }
     );
-  },
+},
 
   uploadSellerKYCDocument(data) {
     return this.request(
