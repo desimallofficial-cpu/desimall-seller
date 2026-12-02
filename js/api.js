@@ -2328,12 +2328,17 @@ const DesiMallAPI = {
     });
   },
 
-  updateSellerProfile(data) {
-    return this.post(
-      'updateSellerProfile',
-      data
+  updateSellerProfile(data = {}) {
+    return this._roleRest(
+      'seller',
+      '/api/v1/seller/profile',
+      {
+        method: 'POST',
+        data,
+        token: data.Token || ''
+      }
     );
-  },
+},
 
   // =========================================================
   // UPLOADS
