@@ -63,7 +63,15 @@
     <section class="panel-card seller-profile-card" id="marketplaceProfileCard">
       <form id="sellerProfileForm" class="seller-profile-form">
         <div class="seller-avatar-editor">
-          <div class="seller-avatar seller-avatar-large" id="sellerAvatarPreview"><span>S</span></div>
+          <div class="seller-avatar seller-avatar-large" id="sellerAvatarPreview" style="width:130px;height:130px;min-width:130px;max-width:130px;flex-shrink:0;overflow:hidden;border-radius:16px;"><span>S</span></div>
+<style>
+#sellerAvatarPreview img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block;
+}
+</style>
           <label class="btn btn-light" for="sellerAvatarFile"><i class="fa-solid fa-camera"></i> अपनी फोटो</label>
           <input id="sellerAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" capture="user" hidden>
           <small>Square image recommended</small>
