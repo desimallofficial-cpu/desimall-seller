@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ratings & Reviews - DesiMall</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css?v=0.32.3">
+<link rel="stylesheet" href="../css/panel.css?v=0.32.3"><link rel="stylesheet" href="../css/global-theme.css?v=0.32.3"><link rel="stylesheet" href="../css/seller.css?v=0.32.3"><link rel="stylesheet" href="../css/seller-simple.css?v=0.32.3"><link rel="stylesheet" href="../css/seller-pro.css?v=0.32.3">
+<link rel="stylesheet" href="../css/seller-professional-v1-1.css?v=0.32.3">
+
+<script id="dmReleaseBootstrap">
+(() => {
+  const RELEASE = 'v0.32.3';
+  window.DESIMALL_RELEASE = RELEASE;
+  try {
+    const prev = localStorage.getItem('desimall_release');
+    if (prev !== RELEASE) {
+      localStorage.setItem('desimall_release', RELEASE);
+      if ('caches' in window) {
+        caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {});
+      }
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.update())).catch(() => {});
+      }
+    }
+  } catch (_) {}
+})();
+</script>
+
+</head><body data-seller-page="reviews"><div class="panel-shell"><aside class="panel-sidebar"></aside><main class="panel-main"><header class="panel-topbar"><div><h1>Ratings &amp; Reviews</h1><p>Published customer feedback for your marketplace store.</p></div><button class="btn btn-light" id="dmReviewRefresh">Refresh</button></header><section class="seller-dashboard-panel"><p id="dmReviewStatus" role="status">Loading…</p><label>Filter <select id="dmReviewFilter"><option value="all">All</option><option value="product">Product</option><option value="seller">Store</option></select></label><div id="dmReviewList"></div></section></main></div><script src="../js/api.js?v=0.32.3"></script><script src="../js/seller-pro.js?v=0.36.1"></script><script src="../js/seller-shell.js?v=0.36.0"></script><script src="../js/seller-simple.js?v=0.32.3"></script>
+<script src="../js/seller-reviews.js?v=0.36.1"></script></body></html>
