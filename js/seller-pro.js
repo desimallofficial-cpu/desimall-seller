@@ -5,7 +5,7 @@
   const body=document.body;if(!body)return;
 
   const shared=new Set(['returns.html','hisab.html','support.html','profile.html']);
-  const marketplace=new Set(['index.html','products.html','inventory.html','orders.html']);
+  const marketplace=new Set(['index.html','products.html','inventory.html','orders.html','reviews.html']);
   const food=new Set(['food-dashboard.html','food-menu.html','orders.html']);
   const services=new Set(['services-dashboard.html','service-catalog.html','service-bookings.html']);
 
@@ -111,6 +111,7 @@
           <a class="${active('index.html')}" href="index.html"><i class="fa-solid fa-table-cells-large"></i><span>Store Dashboard</span></a>
           <a class="${active('orders.html')}" href="orders.html?workspace=marketplace"><i class="fa-solid fa-bag-shopping"></i><span>Store Orders</span></a>
           <a class="${active('products.html')}" href="products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+          <a class="${active('reviews.html')}" href="reviews.html"><i class="fa-solid fa-star"></i><span>Ratings & Reviews</span></a>
           <a class="${active('try-on.html')}" href="try-on.html"><i class="fa-solid fa-shirt"></i><span>Try-On at Home <em style="color:#22c55e;font-style:normal;font-size:8px">Live</em></span></a>
           <a class="${active('inventory.html')}" href="inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
         `}
